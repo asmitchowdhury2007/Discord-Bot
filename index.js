@@ -1,5 +1,13 @@
+//Routes
+const express = require("express");
 require('dotenv').config();
+const {ConnectToMongoDB}  = require("./connection");
 const { Client, Events, GatewayIntentBits }=require('discord.js');
+const { connection } = require("mongoose");
+//Connect
+ConnectToMongoDB(" mongodb://127.0.0.1:27017/discord");
+
+
 const client = new Client({ intents: [GatewayIntentBits.Guilds, GatewayIntentBits.GuildMessages, GatewayIntentBits.MessageContent] });
 client.on(Events.ClientReady, readyClient => {
   console.log(`Logged in as ${readyClient.user.tag}!`);
@@ -8,7 +16,13 @@ client.on("messageCreate", (message) =>{
     if(message.author.bot){
         return ;
     }
+    if(message.content.toLowerCase().startsWith("create")){
+        let url = message.content.toLowerCase().split("create")[1];
+        let reply = "Generated URL" + url;
+        message.reply(reply);
+    }
     else{
+        console.log(message);
         message.reply("Hi from Bot");
     }
 });
