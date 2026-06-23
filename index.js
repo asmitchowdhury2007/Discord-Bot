@@ -12,4 +12,5 @@ client.on("messageCreate", (message) =>{
         message.reply("Hi from Bot");
     }
 })
+
 client.login(process.env.DISCORD_TOKEN);
