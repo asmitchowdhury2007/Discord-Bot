@@ -5,6 +5,7 @@ const {ConnectToMongoDB}  = require("./connection");
 const { Client, Events, GatewayIntentBits }=require('discord.js');
 const { connection } = require("mongoose");
 const {CreateUser}=require("./controllers/users");
+const {CreateShortID,GenerateMessage}=require("./controllers/urls");
 //Connect
 ConnectToMongoDB("mongodb://127.0.0.1:27017/discord").then(()=> console.log("MongoDB running..."));
 
@@ -13,21 +14,19 @@ const client = new Client({ intents: [GatewayIntentBits.Guilds, GatewayIntentBit
 client.on(Events.ClientReady, readyClient => {
   console.log(`Logged in as ${readyClient.user.tag}!`);
 });
-client.on("messageCreate", (message) =>{
+client.on("messageCreate", async (message) =>{
     if(message.author.bot){
         return ;
     }
     if(message.content.toLowerCase().startsWith("create")){
-      console.log(message);
-      CreateUser(message);
-      let url = message.content.toLowerCase().split("create")[1];
-      let reply = "Generated URL" + url;
+      
+      await CreateUser(message);
+      await CreateShortID(message);
+      let reply = await GenerateMessage(message);
+      
       message.reply(reply);
     }
-    else{
-        console.log(message);
-        message.reply("Hi from Bot");
-    }
+    
 });
 
 client.on(Events.InteractionCreate, async interaction => {
