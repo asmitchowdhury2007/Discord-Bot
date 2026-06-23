@@ -25,4 +25,5 @@ const urlSchema = new mongoose.Schema({
         timeStamp:true
     }
 )
-const urls = new mongoose.model("urls",urlSchema);
+const urls = mongoose.model("urls",urlSchema);
+module.exports = urls;
