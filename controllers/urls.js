@@ -15,10 +15,38 @@ async function CreateShortID(message,User){
 };
 async function GenerateMessage(url){
     
-    let reply = `Generated URL https://localhost:8000/${url.short_id}` ;
+    let reply = `Generated URL http://localhost:8000/${url.short_id}` ;
     return reply;
+};
+async function redirectURL(req,res){
+    const shorturl = req.params.id;
+    if(shorturl){
+        const url = await urls.findOneAndUpdate(
+            {short_id : shorturl},
+            {
+                $push: {
+                    history: {
+                        _id : false,
+                        timeStamp: Date.now()
+                    } 
+                }  
+
+            },
+            {returnDocument:"after"}
+        )
+        if(url){
+            return res.redirect(url.redirect_url);
+        }
+        else{
+            return res.status(404).send({message:"Invalid URL"});
+        }
+    }
+    else{
+        return res.status(404).send({message:"Invalid URL"});
+    }
 }
 module.exports = {
     CreateShortID,
     GenerateMessage,
+    redirectURL,
 }
