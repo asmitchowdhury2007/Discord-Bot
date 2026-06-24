@@ -2,9 +2,9 @@ const urls = require("../models/urls");
 const user = require("../models/users");
 const shortid = require('shortid');
 
-async function CreateShortID(message,User){
-    
-    const url = message.content.toLowerCase().split("create")[1].trim();
+async function CreateShortID(interaction,User){
+    console.log(interaction.options.getString("url"));
+    const url = interaction.options.getString("url");
     const newURL = await urls.create({
         short_id :shortid.generate(),
         redirect_url : url,

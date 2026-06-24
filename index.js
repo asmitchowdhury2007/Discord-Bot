@@ -23,20 +23,21 @@ client.on("messageCreate", async (message) =>{
     if(message.author.bot){
         return ;
     }
-    if(message.content.toLowerCase().startsWith("create")){
-      
-      let reply = await HandleURL(message) ;
-      message.reply(reply);
-    }
+    
     
 });
 
-client.on(Events.InteractionCreate, async interaction => {
+client.on(Events.InteractionCreate, async (interaction) => {
   if (!interaction.isChatInputCommand()) return;
 
   if (interaction.commandName === 'ping') {
-    console.log(interaction)
+    
     await interaction.reply('Pong!');
+  }
+  if(interaction.commandName === 'create'){
+    
+    let reply = await HandleURL(interaction) ;
+    interaction.reply(reply);
   }
 });
 // Login

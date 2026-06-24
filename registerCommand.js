@@ -1,10 +1,10 @@
 require('dotenv').config();
 const { REST, Routes } = require('discord.js');
+const ping = require("./commands/ping");
+const create = require("./commands/create");
 const commands = [
-  {
-    name: 'ping',
-    description: 'Replies with Pong!',
-  },
+  ping,
+  create
 ];
 const rest = new REST({ version: '10' }).setToken(process.env.DISCORD_TOKEN);
 async function main() {
@@ -17,4 +17,3 @@ async function main() {
 }
 
 main().catch(console.error);
-console.log(process.env.CLIENT_ID);

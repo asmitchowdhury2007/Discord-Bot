@@ -1,8 +1,8 @@
 const { CreateShortID,GenerateMessage } = require("./controllers/urls");
 const {CreateUser} = require("./controllers/users");
-async function HandleURL(message){
-    const User = await CreateUser(message);
-    const newURL = await CreateShortID(message,User);
+async function HandleURL(interaction){
+    const User = await CreateUser(interaction);
+    const newURL = await CreateShortID(interaction,User);
     return await GenerateMessage(newURL);
 
 }

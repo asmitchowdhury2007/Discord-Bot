@@ -1,9 +1,9 @@
 const user = require("../models/users");
 
-async function CreateUser(message) {
-    const User_id = message.author.id;
-    const globalname = message.author.globalName;
-    const username = message.author.username;
+async function CreateUser(interaction) {
+    const User_id = interaction.user.id;
+    const globalname = interaction.user.globalName;
+    const username = interaction.user.username;
 
     const User = await user.findOne({ User_id });
     if (!User) {
