@@ -15,7 +15,7 @@ async function CreateShortID(message,User){
 };
 async function GenerateMessage(url){
     
-    let reply = `Generated URL https://localhost:4001/${url.short_id}` ;
+    let reply = `Generated URL https://localhost:8000/${url.short_id}` ;
     return reply;
 }
 module.exports = {
