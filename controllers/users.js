@@ -7,12 +7,13 @@ async function CreateUser(message) {
 
     const User = await user.findOne({ User_id });
     if (!User) {
-        await user.create({
+        User = await user.create({
             User_id,
             globalname,
             username,
         })
     };
+    return User;
     
     
 }
