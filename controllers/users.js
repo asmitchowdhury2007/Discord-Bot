@@ -5,7 +5,7 @@ async function CreateUser(interaction) {
     const globalname = interaction.user.globalName;
     const username = interaction.user.username;
 
-    const User = await user.findOne({ User_id });
+    let User = await user.findOne({ User_id });
     if (!User) {
         User = await user.create({
             User_id,
